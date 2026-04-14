@@ -9,7 +9,8 @@ import io.cucumber.java.en.Then;
 import net.serenitybdd.screenplay.actors.OnStage;
 
 import static net.serenitybdd.screenplay.GivenWhenThen.seeThat;
-import static org.hamcrest.Matchers.*;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.is;
 
 public class ProductStepDefinitions {
 
@@ -30,7 +31,7 @@ public class ProductStepDefinitions {
     @And("the last product should have price {string}")
     public void theLastProductShouldHavePrice(String price) {
         OnStage.theActorInTheSpotlight().should(
-                seeThat(TheProductPrice.ofLasItem(), equalTo(price))
+                seeThat(TheProductPrice.ofLastItem(), equalTo(price))
         );
     }
 
@@ -56,10 +57,9 @@ public class ProductStepDefinitions {
     }
 
     @And("she should see the Add to cart button")
-    public void heShouldSeeTheAddToCartButton() {
+    public void sheShouldSeeTheAddToCartButton() {
         OnStage.theActorInTheSpotlight().should(
                 seeThat(TheProductDetail.addToCartButtonIsVisible(), is(true))
         );
     }
-
 }

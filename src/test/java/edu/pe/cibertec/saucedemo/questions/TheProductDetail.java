@@ -7,17 +7,25 @@ import net.serenitybdd.screenplay.playwright.questions.Text;
 import net.serenitybdd.screenplay.playwright.questions.Visibility;
 
 public class TheProductDetail {
+
     public static Question<String> name() {
-        return Text.of(Target.the("Product name")
-                .locatedBy(ProductDetailPage.PRODUCT_NAME));
+        return actor -> Text.of(
+                Target.the("product name")
+                        .locatedBy(ProductDetailPage.PRODUCT_NAME)
+        ).answeredBy(actor);
     }
+
     public static Question<String> price() {
-        return Text.of(Target.the("Product price")
-                .locatedBy(ProductDetailPage.PRODUCT_PRICE));
+        return actor -> Text.of(
+                Target.the("product price")
+                        .locatedBy(ProductDetailPage.PRODUCT_PRICE)
+        ).answeredBy(actor);
     }
 
     public static Question<Boolean> addToCartButtonIsVisible() {
-        return Visibility.of(Target.the("Add to cart button")
-                .locatedBy(ProductDetailPage.ADD_TO_CART_BUTTON));
+        return actor -> Visibility.of(
+                Target.the("add to cart button")
+                        .locatedBy(ProductDetailPage.ADD_TO_CART_BUTTON)
+        ).answeredBy(actor);
     }
 }
